@@ -1,0 +1,49 @@
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Build and cache output
+dist/
+build/
+tmp/
+temp/
+.cache/
+coverage/
+node_modules/
+__pycache__/
+*.pyc
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+known_hosts
+authorized_keys
+credentials
+credentials.json
+token
+tokens
+*.kubeconfig
+
+# Never vendor personal machine state
+.ssh/
+.aws/
+.docker/config.json
+.kube/
+.gnupg/
+
+# Tool-specific local state
+.terraform/
+*.tfstate
+*.tfstate.*

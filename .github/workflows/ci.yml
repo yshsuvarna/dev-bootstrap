@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install lint tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y shellcheck shfmt
+          npm install -g markdownlint-cli
+
+      - name: ShellCheck
+        run: shellcheck install.sh bootstrap.sh doctor.sh uninstall.sh update.sh scripts/*.sh
+
+      - name: shfmt
+        run: shfmt -d install.sh bootstrap.sh doctor.sh uninstall.sh update.sh scripts/*.sh
+
+      - name: Markdown lint
+        run: markdownlint '**/*.md'
+
+      - name: Basic validation
+        run: |
+          bash install.sh --help
+          bash bootstrap.sh --help
+          bash doctor.sh --help
+          bash uninstall.sh --help
+          bash update.sh --help
